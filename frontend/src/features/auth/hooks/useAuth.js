@@ -12,7 +12,7 @@ export const useAuth = () => {
         try{
             const data = await login({email,password})
             setUser(data.user)
-        }        catch(error){
+        } catch(error){
             console.error('Login failed:', error)
         } finally{
             setLoading(false)
@@ -46,8 +46,6 @@ export const useAuth = () => {
         try{
         const data = await getMe();
         setUser(data.user);
-        
-        
         } catch(error){ }
          finally{
             setLoading(false);

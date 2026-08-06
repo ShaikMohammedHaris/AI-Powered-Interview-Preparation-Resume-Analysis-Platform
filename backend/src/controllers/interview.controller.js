@@ -2,8 +2,6 @@ const pdfparse = require("pdf-parse");
 const {generateInterviewReport,generateResumePdf} = require("../services/ai.service")
 const InterviewReportModel = require("../models/interviewReport.model");
 
-
-
 async function generateInterviewReportController(req,res){
     const data = await (new pdfparse.PDFParse(Uint8Array.from(req.file.buffer))).getText();
     const resumeContent = data.text;
@@ -33,7 +31,6 @@ async function getInterviewReportByIdController(req,res){
         return res.status(404).json({message:"interview report not found"})
     }
     res.status(200).json({message:"interview report fetched successfully",interviewReport})
-
 }
 
 async function getAllInterviewReportsController(req,res){

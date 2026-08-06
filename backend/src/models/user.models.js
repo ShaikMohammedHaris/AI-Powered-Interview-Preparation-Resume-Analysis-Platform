@@ -1,5 +1,4 @@
 const mongoose = require('mongoose');
-
 const userSchema = new mongoose.Schema({
     username: { 
         type: String, 
@@ -9,7 +8,7 @@ const userSchema = new mongoose.Schema({
     email:{
         type: String,
         unique: [true,"email already taken"],
-        required: true,
+        //required: true,
     },
     password: {
         type: String,

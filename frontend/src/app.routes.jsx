@@ -15,12 +15,11 @@ export const router = createBrowserRouter([
     },
     {
         path:'/',
-        element: <Protect><Home /></Protect>
+        //element: <Protect><Home /></Protect>
+        element: <Home />
     },
     {
         path:'/interview/:interviewId',
         element: <Protect><Interview /></Protect>
     } 
-
-
 ])

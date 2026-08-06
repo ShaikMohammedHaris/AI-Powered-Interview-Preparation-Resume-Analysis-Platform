@@ -1,5 +1,4 @@
 const mongoose = require('mongoose')
-
 /**
  * job description schema:String,
  * resume text:String,
@@ -24,10 +23,8 @@ const mongoose = require('mongoose')
  *        day:Number,
  *      focus:String,  
  *       tasks:[String] 
- *  
  * }]
  */
-
 const technicalQuestionSchema = new mongoose.Schema({
     question:{
         type:String,
@@ -84,7 +81,7 @@ const preparationPlanSchema = new mongoose.Schema({
         required:[true,"focus is required"]
     },
     tasks:[{
-        type:[String],
+        type:String,
         required:[true,"tasks are required"]
     }]
 },{
@@ -121,8 +118,6 @@ const interviewReportSchema = new mongoose.Schema({
         }
 },{
     timestamps:true
-
-
 })
 
 const InterviewReportModel = mongoose.model('InterviewReport',interviewReportSchema)

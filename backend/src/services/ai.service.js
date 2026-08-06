@@ -42,7 +42,7 @@ const responseSchema = {
           },
           intention: {
             type: "STRING",
-          },
+          },  
           answer: {
             type: "STRING",
           },
@@ -92,7 +92,7 @@ const responseSchema = {
     title:{
       type: "STRING"
     }
-  },
+  },  
 
   required: [
     "matchScore",
@@ -117,7 +117,6 @@ ${selfDescription}
 
 Job Description:
 ${jobDescription}
-
 Instructions:
 - Follow the provided JSON schema exactly.
 - Return ONLY valid JSON.
@@ -128,8 +127,7 @@ Instructions:
 - Do not stringify objects.
 - Do not include markdown.
 - Do not include explanations outside JSON.
-`;
-
+`
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
       contents: prompt,
@@ -139,9 +137,8 @@ Instructions:
         temperature: 0.4,
       },
     });
-
-   const report = JSON.parse(response.text);
-   return report;
+    const report = JSON.parse(response.text);
+    return report;
 }
 
 async function convertHtmlToPdf(htmlContent) {
@@ -196,5 +193,4 @@ The resume should not be so lengthy, it should ideally be 1-2 pages long when co
 module.exports = {
   generateInterviewReport,
   generateResumePdf,
-  
 };
