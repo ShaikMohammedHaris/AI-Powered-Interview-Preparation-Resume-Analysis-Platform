@@ -7,8 +7,8 @@ async function generateInterviewReportController(req,res){
     const resumeContent = data.text;
     const {selfDescription, jobDescription} = req.body;
     const interviewReportByAi = await generateInterviewReport({
-        resume :resumeContent,
-        selfDescription,
+        resume :resumeContent, 
+        selfDescription,    
         jobDescription
     });
     const interviewReport =await InterviewReportModel.create({
@@ -24,6 +24,7 @@ async function generateInterviewReportController(req,res){
 /***
  * @description Get the details of a specific interview report by its ID.
  */
+
 async function getInterviewReportByIdController(req,res){
     const {interviewId} = req.params;
     const interviewReport = await InterviewReportModel.findOne({_id:interviewId,user:req.user.id});
@@ -41,7 +42,7 @@ async function getAllInterviewReportsController(req,res){
 async function generateResumePdfController(req,res){
     const {interviewId} = req.params;
     const interviewReport = await InterviewReportModel.findById(interviewId);
-    console.log(interviewReport);
+   
     if(!interviewReport){
         return res.status(404).json({message:"interview report not found"})
     }

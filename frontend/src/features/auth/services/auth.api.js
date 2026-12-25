@@ -8,7 +8,7 @@ export async function register({username,email,password}){
     try{
         const response = await api.post('/api/auth/register',{
             username,email,password
-        })
+        }) 
         return response.data
     }
     catch(error){
@@ -22,7 +22,6 @@ export async function login({email,password}){
             email,password
         })
         return response.data
-
     }
     catch(error){
         console.error('Login failed:', error)

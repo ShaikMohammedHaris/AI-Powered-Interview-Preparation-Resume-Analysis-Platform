@@ -63,11 +63,14 @@ const Interview = () => {
     const { interviewId } = useParams()
 
     useEffect(() => {
+    const fetchReport = async () => {
         if (interviewId) {
-            console.log("Fetching report for interview ID:", interviewId);
-            getReportById(interviewId)
+            
+            await getReportById(interviewId);
         }
-    }, [ interviewId ])
+    };
+    fetchReport();
+    }, [interviewId]);
 
 
 
@@ -88,7 +91,6 @@ const Interview = () => {
         <div className='interview-page'>
             <div className='interview-layout'>
 
-                {/* ── Left Nav ── */}
                 <nav className='interview-nav'>
                     <div className="nav-content">
                         <p className='interview-nav__label'>Sections</p>
@@ -113,7 +115,6 @@ const Interview = () => {
 
                 <div className='interview-divider' />
 
-                {/* ── Center Content ── */}
                 <main className='interview-content'>
                     {activeNav === 'technical' && (
                         <section>
@@ -160,10 +161,8 @@ const Interview = () => {
 
                 <div className='interview-divider' />
 
-                {/* ── Right Sidebar ── */}
                 <aside className='interview-sidebar'>
 
-                    {/* Match Score */}
                     <div className='match-score'>
                         <p className='match-score__label'>Match Score</p>
                         <div className={`match-score__ring ${scoreColor}`}>
@@ -174,8 +173,6 @@ const Interview = () => {
                     </div>
 
                     <div className='sidebar-divider' />
-
-                    {/* Skill Gaps */}
                     <div className='skill-gaps'>
                         <p className='skill-gaps__label'>Skill Gaps</p>
                         <div className='skill-gaps__list'>

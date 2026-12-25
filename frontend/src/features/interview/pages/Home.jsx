@@ -15,7 +15,7 @@ const Home = () => {
     }
     useEffect(()=>{
         const fetchReports = async ()=>{
-            const data = await getAllReports();
+            await getAllReports();
         } 
         fetchReports();
     },[])

@@ -2,7 +2,7 @@ import {useAuth} from '../hooks/useAuth'
 import {Navigate} from 'react-router'
 import React from 'react'
 
-const Protect = ({children}) => {
+const Protected = ({children}) => {
     const {loading,user} = useAuth()
     if(loading){
         return (<main><h1>loading.....</h1></main>)
@@ -10,7 +10,7 @@ const Protect = ({children}) => {
     if(!user){
         return <Navigate to='/login' />
     }
-  return children
+    return children
 }
 
-export default Protect
+export default Protected

@@ -10,10 +10,11 @@ export const useInterview = ()=>{
 
     const generateReport = async ({jobDescription,selfDescription,resume})=>{
             setLoading(true);
-            let reponse=null;
+           
             try{
-                reponse = await generateInterviewReport({jobDescription,selfDescription,resume});
+                let reponse = await generateInterviewReport({jobDescription,selfDescription,resume});
                 setReport(reponse.interviewReport);
+                return reponse.interviewReport;
             }
             catch(error){
                 console.error("Error generating interview report:",error);
@@ -21,15 +22,16 @@ export const useInterview = ()=>{
             finally{
                 setLoading(false);
             }
-            return reponse.interviewReport;
+            
 
     }
     const getReportById = async (id)=>{
         setLoading(true);
-        let response = null;
+    
         try{
-            response = await getInterviewReportById(id);
+            let response = await getInterviewReportById(id);
             setReport(response.interviewReport);
+            return response.interviewReport
         }
         catch(error){
             console.error("Error fetching interview report:",error);
@@ -37,14 +39,14 @@ export const useInterview = ()=>{
         finally{
             setLoading(false);
         }
-        return response.interviewReport|| null;
+        
     }
     const getAllReports = async ()=>{
         setLoading(true);
-        let response = null;
         try{
-            response = await getAllInterviewReports();
+            let response = await getAllInterviewReports();
             setReportsList(response.interviewReports);
+            return response.interviewReports;
         }
         catch(error){
             console.error("Error fetching interview reports:",error);
@@ -52,13 +54,12 @@ export const useInterview = ()=>{
         finally{
             setLoading(false);
         }
-        return response.interviewReports;
+        
     }
     const generatePdf = async ({interviewId})=>{
         setLoading(true);
-        let response = null;
         try{
-            response = await generateResumePdf({interviewId});
+            let response = await generateResumePdf({interviewId});
             const url = window.URL.createObjectURL(new Blob([response], { type: 'application/pdf' }));
             const link = document.createElement('a');
             link.href = url;

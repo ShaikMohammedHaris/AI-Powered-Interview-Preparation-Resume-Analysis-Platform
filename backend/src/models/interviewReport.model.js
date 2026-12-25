@@ -71,6 +71,7 @@ const skillGapSchema = new mongoose.Schema({
 },{
     _id:false
 })
+
 const preparationPlanSchema = new mongoose.Schema({
     day:{
         type:Number,
@@ -110,7 +111,7 @@ const interviewReportSchema = new mongoose.Schema({
         preparationPlan:[preparationPlanSchema],
         user:{
             type:mongoose.Schema.Types.ObjectId,
-            ref:"users",
+            ref:"users"
         },
         title:{
             type:String,

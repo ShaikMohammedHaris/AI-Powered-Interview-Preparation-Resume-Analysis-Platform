@@ -4,7 +4,7 @@ const interviewRouter = express.Router();
 const authMiddleware = require("../middlewares/auth.middleware");
 const upload = require("../middlewares/file.middleware"); 
 /**
- * @route POST /api/interview
+ * @route POST /api/interview/
  * @description Generate an interview preparation report for the candidate based on their resume, self-description, and job description.
  * @access private
  */

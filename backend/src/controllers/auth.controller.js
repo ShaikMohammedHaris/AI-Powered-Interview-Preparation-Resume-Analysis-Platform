@@ -24,17 +24,19 @@ async function registerUserController(req, res) {
     const token = jwt.sign(
         {id:user._id,username:user.username},
         process.env.JWT_SECRET,
-        {expiresIn:"1d"}
+        {expiresIn:"1d"} 
     )
     res.cookie("token", token)
-    res.status(201).json({ message: "user registered successfully",user:{id:user._id,username:user.username,email:user.email} });
+    res.status(201).json({ message: "user registered successfully",user:{id:user._id,username:user.username,email:user.email}})
 }
+
 
 /**
  * @name  loginUserController
  * @description  a login user expects email and password in the request body 
- * @access public
+ * @access public       
  */
+
 async function loginUserController(req,res){
     const {email,password} = req.body;
     const user = await userModel.findOne({email});
@@ -51,9 +53,10 @@ async function loginUserController(req,res){
         process.env.JWT_SECRET,
         {expiresIn:"1d"}
     )
-    res.cookie("token", token)
+    res.cookie("token",token)
     res.status(200).json({message:"user logged in successfully",user:{id:user._id,username:user.username,email:user.email}}) 
 }
+
 
 async function logoutUserController(req,res){
     const token = req.cookies.token;
@@ -62,7 +65,8 @@ async function logoutUserController(req,res){
     }
     res.clearCookie("token");
     res.status(200).json({message:"user logged out successfully"})
-}
+}   
+
 
 /**
  * @name getMeController
@@ -75,7 +79,6 @@ async function getMeController(req,res){
     const user = await userModel.findById(req.user.id)
     res.status(200).json({message:"user details retrieved successfully",user:{id:user._id,username:user.username,email:user.email}})
 }
-
 
 module.exports = { 
     registerUserController ,

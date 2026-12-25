@@ -7,4 +7,4 @@ async function connectToDatabase() {
     console.error("Error connecting to MongoDB:", error);
   }
 }
-module.exports = connectToDatabase;
+module.exports = connectToDatabase; 

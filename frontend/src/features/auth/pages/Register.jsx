@@ -21,6 +21,7 @@ const Register = () => {
   return (
     <main>
       <div className='form-container'>
+        
         <h1>Register</h1>
         <form onSubmit={handleSubmit}>
           <div className='input-group'>
