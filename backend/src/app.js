@@ -3,7 +3,8 @@ const cookieParser = require("cookie-parser");
 const cors = require("cors");
 const app = express();
 app.use(cors({
-    origin: "http://localhost:5173",
+    //origin: "http://localhost:5173",
+    origin : "https://ai-powered-interview-preparation-and-resume-analysis-platform.vercel.app",
     credentials: true
 }))
 app.use(cookieParser());
