@@ -11,8 +11,10 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    await handleRegister({username,email,password})
-    navigate('/')
+    let success = await handleRegister({username,email,password})
+    if(success){
+      navigate('/login')
+    }
   }
   if(loading){
     return (<main><h1>loading.....</h1></main>)

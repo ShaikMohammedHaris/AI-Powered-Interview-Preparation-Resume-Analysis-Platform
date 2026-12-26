@@ -24,6 +24,7 @@ export const useAuth = () => {
     try {
       const data = await register({ username, email, password });
       setUser(data.user);
+      return true
     } catch (error) {
       console.error("Registration failed:", error);
     } finally {
